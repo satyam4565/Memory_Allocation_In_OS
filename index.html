@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Allocation Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-memory"></i> Memory Allocation Algorithms</h1>
+            <p>Explore First Fit, Best Fit, and Worst Fit memory allocation strategies</p>
+        </header>
+
+        <div class="algorithm-selector">
+            <h2>Choose Your Algorithm</h2>
+            <div class="algorithm-cards">
+                <div class="algorithm-card" data-algorithm="first-fit">
+                    <div class="card-icon">
+                        <i class="fas fa-list-ol"></i>
+                    </div>
+                    <h3>First Fit</h3>
+                    <p>Allocates memory to the first available block that is large enough</p>
+                    <div class="card-features">
+                        <span class="feature">Fast</span>
+                        <span class="feature">Simple</span>
+                        <span class="feature">Efficient</span>
+                    </div>
+                </div>
+
+                <div class="algorithm-card" data-algorithm="best-fit">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Best Fit</h3>
+                    <p>Allocates memory to the smallest available block that is large enough</p>
+                    <div class="card-features">
+                        <span class="feature">Optimal</span>
+                        <span class="feature">Space Efficient</span>
+                        <span class="feature">Thorough</span>
+                    </div>
+                </div>
+
+                <div class="algorithm-card" data-algorithm="worst-fit">
+                    <div class="card-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Worst Fit</h3>
+                    <p>Allocates memory to the largest available block</p>
+                    <div class="card-features">
+                        <span class="feature">Reduces Fragmentation</span>
+                        <span class="feature">Balanced</span>
+                        <span class="feature">Strategic</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="algorithm-details" id="algorithm-details" style="display: none;">
+            <div class="details-header">
+                <h2 id="selected-algorithm-title">Algorithm Details</h2>
+                <button class="back-btn" onclick="showAlgorithmSelector()">
+                    <i class="fas fa-arrow-left"></i> Back to Selection
+                </button>
+            </div>
+
+            <div class="details-content">
+                <div class="description-section">
+                    <h3>How it Works</h3>
+                    <p id="algorithm-description"></p>
+                </div>
+
+                <div class="implementation-section">
+                    <h3>Implementation</h3>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>Source Code</span>
+                            <button class="copy-btn" onclick="copyToClipboard('source-code')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <pre id="source-code" class="code-content"></pre>
+                    </div>
+                </div>
+
+                <div class="compilation-section">
+                    <h3>How to Compile & Run</h3>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Compile the Program</h4>
+                                <div class="code-block small">
+                                    <div class="code-header">
+                                        <span>Terminal Command</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('compile-command')">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <pre id="compile-command" class="code-content"></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Run the Program</h4>
+                                <div class="code-block small">
+                                    <div class="code-header">
+                                        <span>Terminal Command</span>
+                                        <button class="copy-btn" onclick="copyToClipboard('run-command')">
+                                            <i class="fas fa-copy"></i>
+                                        </button>
+                                    </div>
+                                    <pre id="run-command" class="code-content"></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Program Usage</h4>
+                                <ul class="usage-list">
+                                    <li>Enter the total memory size when prompted</li>
+                                    <li>Choose from the menu options:</li>
+                                    <ul>
+                                        <li><strong>1.</strong> Allocation - Add a new program to memory</li>
+                                        <li><strong>2.</strong> Deallocation - Remove a program from memory</li>
+                                        <li><strong>3.</strong> Compaction - Defragment memory</li>
+                                        <li><strong>4.</strong> Exit the program</li>
+                                    </ul>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-section">
+                    <h3>Memory Visualization</h3>
+                    <div class="memory-visualizer">
+                        <div class="memory-bar" id="memory-bar">
+                            <div class="memory-label">Memory Layout</div>
+                        </div>
+                        <div class="memory-info">
+                            <div class="info-item">
+                                <span class="info-label">Total Memory:</span>
+                                <span id="total-memory">0 KB</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Used Memory:</span>
+                                <span id="used-memory">0 KB</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Free Memory:</span>
+                                <span id="free-memory">0 KB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
